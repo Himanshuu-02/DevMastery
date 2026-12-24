@@ -81,23 +81,45 @@ const ALL_COURSES: Course[] = [
   }
 ];
 
+type CourseSortOption = "popular" | "rating" | "title";
+
 export default function Catalog() {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [selectedLevel, setSelectedLevel] = useState("All");
+  const [sortOption, setSortOption] = useState<CourseSortOption>("popular");
   const [isLoading, setIsLoading] = useState(false);
 
-  // Filter Logic
+  // Filter courses using the existing search, category, and level criteria.
   const filteredCourses = useMemo(() => {
     return ALL_COURSES.filter((course) => {
-      const matchesSearch = course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                           course.description.toLowerCase().includes(searchTerm.toLowerCase());
-      const matchesCategory = selectedCategory === "All" || course.category === selectedCategory;
-      const matchesLevel = selectedLevel === "All" || course.level === selectedLevel;
-      
+      const normalizedSearch = searchTerm.toLowerCase();
+      const matchesSearch =
+        course.title.toLowerCase().includes(normalizedSearch) ||
+        course.description.toLowerCase().includes(normalizedSearch);
+      const matchesCategory =
+        selectedCategory === "All" || course.category === selectedCategory;
+      const matchesLevel =
+        selectedLevel === "All" || course.level === selectedLevel;
+
       return matchesSearch && matchesCategory && matchesLevel;
     });
   }, [searchTerm, selectedCategory, selectedLevel]);
+
+  // Sort a copy so the original course list is never mutated.
+  const sortedCourses = useMemo(() => {
+    const courses = [...filteredCourses];
+
+    switch (sortOption) {
+      case "rating":
+        return courses.sort((a, b) => b.rating - a.rating);
+      case "title":
+        return courses.sort((a, b) => a.title.localeCompare(b.title));
+      case "popular":
+      default:
+        return courses.sort((a, b) => b.students - a.students);
+    }
+  }, [filteredCourses, sortOption]);
 
   // Handlers
   const handleSearch = (term: string) => {
@@ -120,14 +142,36 @@ export default function Catalog() {
 
   return (
     <section className="bg-white">
-      <CatalogHeader 
+      <CatalogHeader
         onSearch={handleSearch}
         onCategoryChange={handleCategoryChange}
         onLevelChange={handleLevelChange}
       />
-      
+
       <div className="py-16 max-w-7xl mx-auto px-6 md:px-8">
-        <CatalogGrid courses={filteredCourses} isLoading={isLoading} />
+        <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-sm text-gray-600" aria-live="polite">
+            Showing <span className="font-semibold text-gray-900">{sortedCourses.length}</span>{" "}
+            {sortedCourses.length === 1 ? "course" : "courses"}
+          </p>
+
+          <label className="flex items-center gap-3 text-sm font-medium text-gray-700">
+            Sort by
+            <select
+              value={sortOption}
+              onChange={(event) =>
+                setSortOption(event.target.value as CourseSortOption)
+              }
+              className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100"
+            >
+              <option value="popular">Most popular</option>
+              <option value="rating">Highest rated</option>
+              <option value="title">Course name (A–Z)</option>
+            </select>
+          </label>
+        </div>
+
+        <CatalogGrid courses={sortedCourses} isLoading={isLoading} />
       </div>
     </section>
   );
