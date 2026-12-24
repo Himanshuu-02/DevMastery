@@ -54,12 +54,12 @@ export default function Header() {
 
           {/* Auth Buttons - Desktop */}
           <div className="hidden md:flex items-center space-x-4">
-            <button className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">
+            <Link href="/login" className="text-gray-700 hover:text-indigo-600 font-medium transition-colors">
               Log in
-            </button>
-            <button className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg font-medium transition-colors">
+            </Link>
+            <Link href="/signup" className="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-lg font-medium transition-colors">
               Get Started
-            </button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -117,12 +117,12 @@ export default function Header() {
                 My Learning
               </Link>
               <div className="pt-4 mt-4 border-t border-gray-200">
-                <button className="w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50 rounded-md">
+                <Link href="/login" onClick={() => setIsMenuOpen(false)} className="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50 rounded-md">
                   Log in
-                </button>
-                <button className="w-full mt-2 bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-md font-medium transition-colors">
+                </Link>
+                <Link href="/signup" onClick={() => setIsMenuOpen(false)} className="block w-full mt-2 text-center bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-2 rounded-md font-medium transition-colors">
                   Get Started
-                </button>
+                </Link>
               </div>
             </div>
           </div>
