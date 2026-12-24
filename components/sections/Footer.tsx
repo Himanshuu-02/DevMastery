@@ -39,7 +39,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-3">
               <li>
-                <Link href="/courses" className="text-sm hover:text-white transition-colors duration-200">
+                <Link href="/catalog" className="text-sm hover:text-white transition-colors duration-200">
                   Browse Courses
                 </Link>
               </li>
