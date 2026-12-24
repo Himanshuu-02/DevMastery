@@ -79,6 +79,43 @@ const ALL_COURSES: Course[] = [
     category: "Next.js",
     slug: "nextjs-14-server-actions"
   }
+  ,
+  {
+    id: "7", title: "Modern JavaScript Projects", description: "Build practical browser applications while learning modern JavaScript patterns.", level: "Beginner", rating: 4.8, duration: "5h 40m", students: 6800, image: "/images/course-js.jpg", category: "JavaScript", slug: "modern-javascript-projects"
+  },
+  {
+    id: "8", title: "TypeScript for React Developers", description: "Add type safety to React applications with practical component and API examples.", level: "Intermediate", rating: 4.9, duration: "6h 10m", students: 6100, image: "/images/course-react.jpg", category: "React", slug: "typescript-for-react-developers"
+  },
+  {
+    id: "9", title: "Responsive Web Design Workshop", description: "Create accessible layouts that work beautifully across phones, tablets, and desktops.", level: "Beginner", rating: 4.7, duration: "3h 50m", students: 10200, image: "/images/course-css.jpg", category: "CSS", slug: "responsive-web-design-workshop"
+  },
+  {
+    id: "10", title: "CSS Grid: Build Real Layouts", description: "Practice modern CSS Grid techniques by creating common website layouts.", level: "Intermediate", rating: 4.8, duration: "4h 20m", students: 4900, image: "/images/course-css.jpg", category: "CSS", slug: "css-grid-build-real-layouts"
+  },
+  {
+    id: "11", title: "JavaScript Async Programming", description: "Work confidently with promises, async and await, fetch, and error handling.", level: "Intermediate", rating: 4.9, duration: "5h 15m", students: 7200, image: "/images/course-js.jpg", category: "JavaScript", slug: "javascript-async-programming"
+  },
+  {
+    id: "12", title: "React Hooks in Practice", description: "Understand state, effects, refs, and reusable custom hooks through examples.", level: "Intermediate", rating: 4.8, duration: "6h 00m", students: 8300, image: "/images/course-react.jpg", category: "React", slug: "react-hooks-in-practice"
+  },
+  {
+    id: "13", title: "Next.js App Router Workshop", description: "Build structured applications with layouts, nested routes, and server components.", level: "Intermediate", rating: 4.9, duration: "7h 30m", students: 5600, image: "/images/course-nextjs.jpg", category: "Next.js", slug: "nextjs-app-router-workshop"
+  },
+  {
+    id: "14", title: "Node.js REST API Fundamentals", description: "Design clean REST endpoints, validate requests, and handle common API errors.", level: "Beginner", rating: 4.7, duration: "5h 25m", students: 9400, image: "/images/course-node.jpg", category: "Node.js", slug: "nodejs-rest-api-fundamentals"
+  },
+  {
+    id: "15", title: "HTML Accessibility Essentials", description: "Write semantic HTML and make web interfaces easier for everyone to use.", level: "Beginner", rating: 4.8, duration: "2h 45m", students: 4300, image: "/images/course-html.jpg", category: "HTML", slug: "html-accessibility-essentials"
+  },
+  {
+    id: "16", title: "Advanced JavaScript Patterns", description: "Explore closures, prototypes, modules, and maintainable application patterns.", level: "Advanced", rating: 4.9, duration: "8h 10m", students: 3900, image: "/images/course-js.jpg", category: "JavaScript", slug: "advanced-javascript-patterns"
+  },
+  {
+    id: "17", title: "React State Management", description: "Choose and structure state for predictable, maintainable React applications.", level: "Advanced", rating: 4.8, duration: "5h 55m", students: 3700, image: "/images/course-react.jpg", category: "React", slug: "react-state-management"
+  },
+  {
+    id: "18", title: "Next.js Performance Essentials", description: "Improve loading performance with rendering strategies, images, and data fetching.", level: "Advanced", rating: 4.9, duration: "4h 50m", students: 3200, image: "/images/course-nextjs.jpg", category: "Next.js", slug: "nextjs-performance-essentials"
+  }
 ];
 
 type CourseSortOption = "popular" | "rating" | "title";
