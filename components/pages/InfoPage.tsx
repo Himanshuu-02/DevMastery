@@ -4,7 +4,7 @@ interface InfoPageProps {
   eyebrow: string;
   title: string;
   description: string;
-  highlights: { title: string; description: string }[];
+  highlights: readonly { title: string; description: string }[];
   ctaLabel?: string;
   ctaHref?: string;
 }
