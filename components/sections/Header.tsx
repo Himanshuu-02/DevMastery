@@ -50,6 +50,12 @@ export default function Header() {
             >
               My Learning
             </Link>
+            <Link
+              href="/saved-courses"
+              className="text-gray-700 hover:text-indigo-600 font-medium transition-colors border-b-2 border-transparent hover:border-indigo-600 pb-1"
+            >
+              Saved Courses
+            </Link>
           </nav>
 
           {/* Auth Buttons - Desktop */}
@@ -115,6 +121,13 @@ export default function Header() {
                 className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50 rounded-md"
               >
                 My Learning
+              </Link>
+              <Link
+                href="/saved-courses"
+                onClick={() => setIsMenuOpen(false)}
+                className="block px-3 py-2 text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50 rounded-md"
+              >
+                Saved Courses
               </Link>
               <div className="pt-4 mt-4 border-t border-gray-200">
                 <Link href="/login" onClick={() => setIsMenuOpen(false)} className="block w-full text-left px-3 py-2 text-base font-medium text-gray-700 hover:text-indigo-600 hover:bg-gray-50 rounded-md">
